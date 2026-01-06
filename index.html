@@ -33,6 +33,10 @@
       border-radius: 6px;
       font-size: 16px;
     }
+    button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+    }
     button.primary {
       background: #6b4eff;
       border: none;
@@ -87,7 +91,7 @@
 <div class="screen" id="s3">
   <h2>Quick check.</h2>
   <div id="questions"></div>
-  <button class="primary" onclick="decidePlan()">Next</button>
+  <button class="primary" id="nextBtn" onclick="decidePlan()" disabled>Continue</button>
 </div>
 
 <!-- SCREEN 4 -->
@@ -194,6 +198,9 @@ questions.forEach(q => {
 
 function answer(q, v) {
   state.answers[q] = v;
+
+  // enable Continue once at least one question is answered
+  document.getElementById("nextBtn").disabled = false;
 }
 
 /* ---------- PLAN ---------- */
@@ -282,3 +289,4 @@ function endDay(ok) {
 
 </body>
 </html>
+
